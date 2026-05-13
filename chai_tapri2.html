@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A0A00">
+<title>Shahi Tapri – Bihar's Finest Chai Corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+
+/* ── TOKENS ── */
+:root{
+  --chai:#C47F17;
+  --masala:#8B3A0F;
+  --cream:#FFF5E1;
+  --earth:#3D1C02;
+  --steam:#F7D794;
+  --mint:#2ECC71;
+  --ember:#FF6B35;
+  --dark:#120600;
+  --gold:#FFD700;
+  --nav-h:52px;
+  --bar-h:34px;
+}
+
+/* ── BASE ── */
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--dark);
+  color:var(--cream);
+  overflow-x:hidden;
+  /* space for fixed nav + clock bar */
+  padding-top:calc(var(--nav-h) + var(--bar-h));
+}
+@media(max-width:700px){
+  body{padding-bottom:68px;}
+}
+
+/* ── FIXED NAV ── */
+.topnav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);
+  z-index:500;
+  background:rgba(18,6,0,0.97);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;
+  border-bottom:1px solid rgba(196,127,23,0.3);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;color:var(--gold);letter-spacing:.5px;
+}
+.nav-logo span{color:var(--steam);}
+.nav-links{display:flex;gap:16px;list-style:none;}
+.nav-links a{
+  color:rgba(255,245,225,.75);text-decoration:none;
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold);}
+@media(max-width:600px){.nav-links{display:none;}}
+
+/* ── CLOCK BAR ── */
+.clockbar{
+  position:fixed;
+  top:var(--nav-h);left:0;right:0;
+  height:var(--bar-h);
+  z-index:499;
+  background:rgba(61,28,2,.98);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  font-size:.68rem;letter-spacing:.8px;
+  color:rgba(255,245,225,.6);
+  border-bottom:1px solid rgba(196,127,23,.2);
+}
+.open-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#2ECC71;margin-right:6px;
+  animation:blink 1.4s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.clock-time{color:var(--gold);font-weight:800;font-size:.76rem;letter-spacing:1.5px;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 30%,rgba(196,127,23,.2) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 80% at 10% 90%,rgba(139,58,15,.25) 0%,transparent 60%),
+    #120600;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:30px 24px 60px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* steam particles layer – purely decorative, never blocks content */
+.steam-layer{
+  position:absolute;inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  /* z-index intentionally omitted — stays in normal flow behind flex children */
+}
+.sp{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(247,215,148,.55);
+  animation:sfloat linear infinite;
+}
+@keyframes sfloat{
+  0%{transform:translateY(100%) scale(.5);opacity:0;}
+  10%{opacity:.7;}
+  90%{opacity:.2;}
+  100%{transform:translateY(-20vh) scale(3);opacity:0;}
+}
+
+/* ── CUP ── */
+.hero-cup{
+  width:140px;height:140px;
+  margin-bottom:22px;
+  animation:cupbob 4s ease-in-out infinite;
+  filter:drop-shadow(0 16px 32px rgba(196,127,23,.5));
+  flex-shrink:0;
+}
+@keyframes cupbob{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+.hero-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--masala),var(--chai));
+  color:var(--cream);
+  font-size:.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  padding:5px 16px;border-radius:30px;
+  margin-bottom:18px;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,10vw,5rem);
+  font-weight:900;line-height:1.05;
+  color:var(--gold);
+  text-shadow:3px 3px 0 var(--masala);
+  margin-bottom:8px;
+}
+.hero-hindi{
+  display:block;
+  font-size:.4em;
+  color:var(--steam);
+  font-weight:400;
+  text-shadow:none;
+  letter-spacing:2px;
+  margin-top:6px;
+}
+.hero-sub{
+  font-size:clamp(.85rem,2.5vw,1rem);
+  color:rgba(255,245,225,.72);
+  max-width:360px;
+  line-height:1.7;
+  margin:14px auto 26px;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--chai),var(--ember));
+  color:#fff;text-decoration:none;
+  font-weight:800;font-size:.92rem;
+  padding:13px 30px;border-radius:50px;
+  box-shadow:0 8px 28px rgba(196,127,23,.45);
+  transition:transform .2s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-cta:active{transform:scale(.97);}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  overflow:hidden;
+  background:linear-gradient(90deg,var(--masala),var(--chai),var(--ember),var(--chai),var(--masala));
+  padding:10px 0;white-space:nowrap;
+}
+.marquee-inner{
+  display:inline-flex;gap:36px;
+  animation:mscroll 22s linear infinite;
+}
+@keyframes mscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mi{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.85);}
+
+/* ── FEATURE STRIP ── */
+.fstrip{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:20px;
+  background:rgba(196,127,23,.08);
+  border-top:1px solid rgba(196,127,23,.18);
+  border-bottom:1px solid rgba(196,127,23,.18);
+  padding:22px 16px;
+}
+.fi{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:70px;}
+.fi-icon{font-size:1.5rem;}
+.fi-lbl{font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--steam);opacity:.8;}
+
+/* ── SECTION ── */
+.sec{padding:56px 18px;max-width:960px;margin:0 auto;}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  color:var(--gold);text-align:center;margin-bottom:6px;
+}
+.sec-divider{
+  width:50px;height:3px;
+  background:linear-gradient(90deg,var(--chai),var(--ember));
+  border-radius:2px;margin:0 auto 8px;
+}
+.sec-sub{
+  text-align:center;color:rgba(255,245,225,.5);
+  font-size:.75rem;letter-spacing:2.5px;text-transform:uppercase;
+  margin-bottom:36px;
+}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px;}
+.tab-btn{
+  background:rgba(196,127,23,.1);
+  border:1px solid rgba(196,127,23,.3);
+  color:var(--cream);font-family:'Nunito',sans-serif;
+  font-size:.78rem;font-weight:700;padding:8px 18px;
+  border-radius:30px;cursor:pointer;letter-spacing:.8px;
+  transition:all .22s;-webkit-tap-highlight-color:transparent;
+}
+.tab-btn.active,.tab-btn:hover{
+  background:linear-gradient(135deg,var(--chai),var(--ember));
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 16px rgba(196,127,23,.35);
+}
+
+/* ── MENU GRID ── */
+.menu-section{display:none;}
+.menu-section.active{display:grid;}
+.mgrid{
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:13px;
+}
+.mcard{
+  background:rgba(255,245,225,.05);
+  border:1px solid rgba(196,127,23,.2);
+  border-radius:16px;padding:18px 12px;
+  text-align:center;cursor:pointer;
+  transition:transform .25s,border-color .25s,background .25s;
+  position:relative;-webkit-tap-highlight-color:transparent;
+}
+.mcard:active{transform:scale(.96);}
+.mcard:hover{transform:translateY(-5px);border-color:var(--chai);background:rgba(196,127,23,.1);}
+.mcard .icon{font-size:2rem;margin-bottom:8px;display:block;}
+.mcard .name{font-family:'Playfair Display',serif;font-size:.88rem;color:var(--cream);font-weight:700;margin-bottom:3px;}
+.mcard .namei{font-size:.68rem;color:var(--steam);opacity:.65;margin-bottom:7px;}
+.mcard .price{font-size:.86rem;font-weight:800;color:var(--gold);}
+.nbadge{
+  position:absolute;top:8px;right:8px;
+  background:var(--ember);color:#fff;
+  font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:.8px;
+}
+
+/* ── LASSI GRID ── */
+.lgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;}
+.lcard{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(196,127,23,.18);
+  border-radius:18px;padding:20px 12px;
+  text-align:center;cursor:pointer;
+  transition:transform .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.lcard:active{transform:scale(.96);}
+.lcard:hover{transform:translateY(-5px);border-color:var(--chai);}
+.lcard .li{font-size:2.2rem;margin-bottom:8px;}
+.lcard .ln{font-family:'Playfair Display',serif;font-size:.86rem;color:var(--cream);}
+.lcard .ls{font-size:.68rem;color:rgba(255,245,225,.45);margin:3px 0 7px;}
+.lcard .lp{color:var(--gold);font-weight:800;font-size:.84rem;}
+
+/* ── SNACKS ── */
+.srow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.spill{
+  background:rgba(196,127,23,.1);
+  border:1px solid rgba(196,127,23,.22);
+  border-radius:50px;padding:12px 18px;
+  display:flex;align-items:center;gap:9px;
+  cursor:pointer;min-width:150px;
+  transition:all .22s;-webkit-tap-highlight-color:transparent;
+}
+.spill:active{transform:scale(.96);}
+.spill:hover{background:linear-gradient(135deg,var(--chai),var(--ember));border-color:transparent;}
+.spi{font-size:1.4rem;}
+.spn{font-weight:700;font-size:.86rem;}
+.spp{font-size:.74rem;color:var(--gold);}
+
+/* ── BISCUITS ── */
+.bgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:11px;}
+.bcard{
+  background:rgba(255,215,0,.05);
+  border:1px solid rgba(255,215,0,.13);
+  border-radius:16px;padding:16px 10px;
+  text-align:center;cursor:pointer;
+  transition:transform .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.bcard:active{transform:scale(.96);}
+.bcard:hover{transform:translateY(-4px);border-color:var(--gold);}
+.bcard .bi{font-size:1.7rem;margin-bottom:7px;}
+.bcard .bn{font-size:.8rem;font-weight:700;color:var(--cream);margin-bottom:3px;}
+.bcard .bp{color:var(--gold);font-size:.78rem;font-weight:800;}
+
+/* ── COLD DRINKS ── */
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:11px;}
+.ccard{
+  background:rgba(46,204,113,.06);
+  border:1px solid rgba(46,204,113,.18);
+  border-radius:16px;padding:18px 10px;
+  text-align:center;cursor:pointer;
+  transition:transform .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.ccard:active{transform:scale(.96);}
+.ccard:hover{transform:translateY(-4px);border-color:var(--mint);}
+.ccard .ci{font-size:1.9rem;margin-bottom:7px;}
+.ccard .cn{font-size:.82rem;font-weight:700;color:var(--cream);margin-bottom:3px;}
+.ccard .cp{color:var(--mint);font-size:.8rem;font-weight:800;}
+
+/* ── CIGARETTES ── */
+.kgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;}
+.kcard{
+  background:rgba(255,107,53,.06);
+  border:1px solid rgba(255,107,53,.18);
+  border-radius:16px;padding:16px 12px;
+  text-align:center;cursor:pointer;
+  transition:transform .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.kcard:active{transform:scale(.96);}
+.kcard:hover{transform:translateY(-4px);border-color:var(--ember);}
+.kcard .ki{font-size:1.7rem;margin-bottom:7px;}
+.kcard .kn{font-size:.84rem;font-weight:700;color:var(--cream);margin-bottom:2px;}
+.kcard .ks{font-size:.68rem;color:rgba(255,245,225,.45);margin-bottom:5px;}
+.kcard .kp{color:var(--ember);font-size:.8rem;font-weight:800;}
+.age-warn{
+  text-align:center;font-size:.7rem;
+  color:rgba(255,107,53,.6);letter-spacing:.8px;margin-bottom:20px;
+}
+
+/* ── COMBO DEALS ── */
+.combo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:16px;
+}
+.combo-card{
+  background:linear-gradient(135deg,rgba(196,127,23,.12),rgba(139,58,15,.18));
+  border:1px solid rgba(196,127,23,.28);
+  border-radius:20px;padding:22px 18px;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+.combo-card:active{transform:scale(.97);}
+.combo-card:hover{transform:translateY(-5px);border-color:var(--gold);}
+.ctag{
+  position:absolute;top:12px;right:12px;
+  background:linear-gradient(135deg,var(--gold),var(--ember));
+  color:var(--dark);font-size:.58rem;font-weight:900;
+  padding:3px 9px;border-radius:20px;letter-spacing:.8px;
+}
+.cemoji{font-size:2.2rem;margin-bottom:10px;}
+.cname{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:5px;font-weight:700;}
+.citems{font-size:.75rem;color:rgba(255,245,225,.5);margin-bottom:12px;line-height:1.55;}
+.cpricing{display:flex;align-items:center;gap:8px;}
+.cprice{font-size:1.05rem;font-weight:900;color:var(--gold);}
+.cog{font-size:.76rem;color:rgba(255,245,225,.35);text-decoration:line-through;}
+.csave{font-size:.7rem;color:var(--mint);font-weight:700;}
+
+/* ── PROMO BANNER ── */
+.promo{
+  background:linear-gradient(135deg,var(--masala),#5C1A00);
+  border:1px solid rgba(196,127,23,.3);
+  border-radius:18px;padding:24px 20px;
+  text-align:center;margin-bottom:28px;
+  position:relative;overflow:hidden;
+}
+.promo::before{content:'🎊';position:absolute;font-size:7rem;opacity:.06;right:-10px;top:-10px;}
+.promo h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);margin-bottom:7px;}
+.promo p{font-size:.82rem;color:rgba(255,245,225,.68);margin-bottom:14px;line-height:1.6;}
+.promo-code{
+  display:inline-block;
+  background:rgba(255,215,0,.12);
+  border:1.5px dashed var(--gold);
+  color:var(--gold);font-size:.95rem;font-weight:900;
+  padding:7px 18px;border-radius:8px;letter-spacing:3px;
+}
+
+/* ── SPECIALTIES 3D CAROUSEL ── */
+.carousel-outer{
+  perspective:900px;
+  height:260px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+.carousel-ring{
+  position:relative;
+  width:180px;height:220px;
+  transform-style:preserve-3d;
+  animation:spin3d 14s linear infinite;
+}
+@keyframes spin3d{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.citem{
+  position:absolute;width:170px;height:210px;
+  top:0;left:0;
+  background:rgba(255,245,225,.06);
+  border:1px solid rgba(196,127,23,.3);
+  border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:16px;text-align:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.citem .ci2{font-size:2.6rem;}
+.citem .cn2{font-family:'Playfair Display',serif;font-size:.92rem;color:var(--gold);}
+.citem .cd{font-size:.7rem;color:rgba(255,245,225,.55);line-height:1.5;}
+
+/* ── GALLERY ── */
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+@media(min-width:480px){.gal-grid{grid-template-columns:repeat(4,1fr);}}
+.gitem{
+  aspect-ratio:1;border-radius:13px;
+  background:rgba(196,127,23,.1);
+  border:1px solid rgba(196,127,23,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:1.9rem;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:transform .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.gitem:active{transform:scale(.94);}
+.gitem:hover{transform:scale(1.06);border-color:var(--chai);}
+.g-lbl{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(18,6,0,.92));
+  font-size:.6rem;font-weight:700;letter-spacing:.8px;
+  color:var(--steam);padding:12px 4px 5px;
+  text-align:center;
+}
+
+/* ── OWNER ── */
+.owner-box{
+  background:linear-gradient(135deg,rgba(196,127,23,.08),rgba(18,6,0,.9));
+  border:1px solid rgba(196,127,23,.22);
+  border-radius:24px;padding:36px 24px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:20px;
+}
+@media(min-width:600px){
+  .owner-box{flex-direction:row;text-align:left;gap:32px;}
+}
+.owner-avatar{
+  width:130px;height:130px;flex-shrink:0;border-radius:50%;
+  background:linear-gradient(135deg,var(--masala),var(--chai),var(--ember));
+  display:flex;align-items:center;justify-content:center;font-size:4.5rem;
+  box-shadow:0 0 0 4px rgba(196,127,23,.3),0 16px 48px rgba(196,127,23,.25);
+  animation:pulse3 3s ease-in-out infinite;position:relative;
+}
+@keyframes pulse3{
+  0%,100%{box-shadow:0 0 0 4px rgba(196,127,23,.3),0 16px 48px rgba(196,127,23,.2);}
+  50%{box-shadow:0 0 0 10px rgba(196,127,23,.12),0 16px 48px rgba(196,127,23,.38);}
+}
+.owner-badge-tag{
+  position:absolute;bottom:4px;right:4px;
+  background:var(--gold);color:var(--dark);
+  font-size:.55rem;font-weight:900;padding:2px 7px;border-radius:10px;letter-spacing:.8px;
+}
+.owner-name{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin-bottom:3px;}
+.owner-title{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--chai);margin-bottom:12px;}
+.owner-para{font-size:.86rem;line-height:1.8;color:rgba(255,245,225,.72);max-width:380px;}
+.ostats{display:flex;gap:24px;margin-top:18px;flex-wrap:wrap;justify-content:center;}
+@media(min-width:600px){.ostats{justify-content:flex-start;}}
+.ostat .num{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);font-weight:900;}
+.ostat .lbl{font-size:.65rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--steam);opacity:.7;}
+
+/* ── TESTIMONIALS ── */
+.testi-wrap{
+  background:rgba(255,245,225,.03);
+  border:1px solid rgba(196,127,23,.14);
+  border-radius:20px;overflow:hidden;
+}
+.testi-scroll{
+  display:flex;gap:16px;padding:24px 16px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.testi-scroll::-webkit-scrollbar{display:none;}
+.tcard{
+  min-width:240px;flex-shrink:0;
+  background:rgba(196,127,23,.08);
+  border:1px solid rgba(196,127,23,.18);
+  border-radius:16px;padding:20px;
+  scroll-snap-align:start;
+}
+.tcard .tstars{color:var(--gold);font-size:.82rem;margin-bottom:8px;}
+.tcard .ttxt{font-size:.84rem;line-height:1.7;color:rgba(255,245,225,.72);margin-bottom:12px;}
+.tcard .tauth{font-weight:700;font-size:.8rem;color:var(--chai);}
+.tcard .tloc{font-size:.7rem;color:rgba(255,245,225,.38);}
+
+/* ── SOCIAL STRIP ── */
+.social-strip{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  padding:36px 18px;
+  border-top:1px solid rgba(196,127,23,.1);
+  border-bottom:1px solid rgba(196,127,23,.1);
+}
+.sbtn{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 18px;border-radius:50px;
+  text-decoration:none;font-size:.8rem;font-weight:700;
+  transition:all .22s;-webkit-tap-highlight-color:transparent;
+  letter-spacing:.4px;
+}
+.sbtn:active{transform:scale(.95);}
+.sbtn.wa{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.28);color:#25D366;}
+.sbtn.wa:hover{background:#25D366;color:#fff;}
+.sbtn.ig{background:rgba(225,48,108,.1);border:1px solid rgba(225,48,108,.28);color:#E1306C;}
+.sbtn.ig:hover{background:linear-gradient(135deg,#E1306C,#F77737);color:#fff;border-color:transparent;}
+.sbtn.ph{background:rgba(196,127,23,.1);border:1px solid rgba(196,127,23,.28);color:var(--gold);}
+.sbtn.ph:hover{background:var(--chai);color:#fff;border-color:transparent;}
+.sbtn.gv{background:rgba(66,133,244,.1);border:1px solid rgba(66,133,244,.28);color:#4285F4;}
+.sbtn.gv:hover{background:#4285F4;color:#fff;}
+
+/* ── HOURS + LOCATION ── */
+.hours-card{
+  background:rgba(255,245,225,.03);
+  border:1px solid rgba(196,127,23,.18);
+  border-radius:20px;overflow:hidden;margin-top:20px;
+}
+.map-header{padding:20px 20px 0;display:flex;align-items:center;gap:12px;}
+.map-icon-box{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--chai),var(--ember));
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.map-addr h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);}
+.map-addr p{font-size:.74rem;color:rgba(255,245,225,.5);margin-top:2px;}
+.map-placeholder{
+  margin:16px;border-radius:14px;height:180px;
+  background:rgba(196,127,23,.07);
+  border:1px solid rgba(196,127,23,.13);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:rgba(255,245,225,.4);font-size:.78rem;letter-spacing:.8px;
+}
+.map-pin-anim{font-size:2.2rem;animation:mapb 2s ease-in-out infinite;}
+@keyframes mapb{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.dir-btn{
+  display:block;margin:0 16px 16px;
+  background:linear-gradient(135deg,var(--chai),var(--ember));
+  color:#fff;text-align:center;padding:12px;
+  border-radius:50px;text-decoration:none;
+  font-weight:800;font-size:.86rem;letter-spacing:.8px;
+  box-shadow:0 6px 18px rgba(196,127,23,.32);
+  transition:transform .2s;-webkit-tap-highlight-color:transparent;
+}
+.dir-btn:active{transform:scale(.97);}
+
+.hours-table{width:100%;border-collapse:collapse;}
+.hours-table td{
+  padding:9px 16px;font-size:.82rem;
+  border-bottom:1px solid rgba(196,127,23,.08);
+}
+.hours-table td:first-child{color:rgba(255,245,225,.58);font-weight:600;}
+.hours-table td:last-child{color:var(--gold);font-weight:800;text-align:right;}
+.hours-table tr.today td{background:rgba(196,127,23,.07);}
+.hours-table tr.today td:first-child{color:var(--steam);}
+
+/* ── ORDER MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  z-index:800;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .28s;
+}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal-sheet{
+  background:linear-gradient(160deg,#1e0d02,#2d1505);
+  border:1px solid rgba(196,127,23,.35);
+  border-radius:24px 24px 0 0;
+  padding:28px 22px 48px;
+  width:100%;max-width:480px;
+  transform:translateY(100%);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+.modal-bg.open .modal-sheet{transform:translateY(0);}
+.modal-handle{width:38px;height:4px;background:rgba(196,127,23,.35);border-radius:4px;margin:0 auto 18px;}
+.modal-close-btn{
+  position:absolute;top:16px;right:18px;
+  background:rgba(255,245,225,.08);border:none;color:var(--cream);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;
+  font-size:.95rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close-btn:hover{background:rgba(196,127,23,.25);}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:4px;}
+.modal-sub-txt{font-size:.76rem;color:rgba(255,245,225,.45);margin-bottom:18px;}
+.modal-item{font-size:.96rem;font-weight:700;color:var(--cream);margin-bottom:3px;}
+.modal-price{font-size:1.35rem;font-weight:900;color:var(--gold);margin-bottom:18px;}
+.qty-row{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.qty-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid var(--chai);background:transparent;
+  color:var(--gold);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .18s;-webkit-tap-highlight-color:transparent;
+}
+.qty-btn:active{background:var(--chai);color:var(--dark);}
+.qty-num{font-size:1.3rem;font-weight:900;color:var(--cream);min-width:28px;text-align:center;}
+.add-btn{
+  width:100%;background:linear-gradient(135deg,var(--chai),var(--ember));
+  border:none;color:#fff;font-family:'Nunito',sans-serif;
+  font-size:.96rem;font-weight:800;padding:15px;
+  border-radius:50px;cursor:pointer;letter-spacing:.8px;
+  box-shadow:0 8px 26px rgba(196,127,23,.38);
+  transition:transform .18s;-webkit-tap-highlight-color:transparent;
+}
+.add-btn:active{transform:scale(.97);}
+
+/* ── CART BUBBLE ── */
+.cart-bubble{
+  position:fixed;right:18px;z-index:700;
+  background:var(--ember);color:#fff;
+  font-size:.72rem;font-weight:900;
+  padding:6px 14px;border-radius:30px;
+  display:none;align-items:center;gap:5px;
+  box-shadow:0 4px 16px rgba(255,107,53,.4);
+  cursor:pointer;animation:cpop .35s cubic-bezier(.34,1.56,.64,1);
+}
+.cart-bubble.show{display:flex;}
+/* position differs desktop vs mobile */
+.cart-bubble{top:16px;}
+@media(max-width:700px){.cart-bubble{top:auto;bottom:80px;right:16px;}}
+@keyframes cpop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:100px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:linear-gradient(135deg,var(--chai),var(--ember));
+  color:#fff;padding:11px 22px;
+  border-radius:50px;font-size:.82rem;font-weight:700;
+  z-index:900;opacity:0;pointer-events:none;
+  transition:all .28s;white-space:nowrap;
+  box-shadow:0 6px 24px rgba(196,127,23,.45);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@media(max-width:700px){.toast{bottom:80px;}}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{
+  position:fixed;right:18px;
+  background:#25D366;color:#fff;
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;text-decoration:none;
+  box-shadow:0 6px 20px rgba(37,211,102,.4);
+  z-index:600;animation:wabob 2.5s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s;
+}
+.wa-float:active{transform:scale(.92);}
+.wa-float{bottom:30px;}
+@media(max-width:700px){.wa-float{bottom:80px;}}
+@keyframes wabob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ── MOBILE BOTTOM NAV ── */
+.mob-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:600;
+  background:rgba(14,5,0,.97);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(196,127,23,.22);
+  padding:8px 0 12px;
+  justify-content:space-around;align-items:center;
+}
+@media(max-width:700px){.mob-nav{display:flex;}}
+.mn-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  text-decoration:none;color:rgba(255,245,225,.45);
+  font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  transition:color .2s;padding:0 8px;
+  -webkit-tap-highlight-color:transparent;
+}
+.mn-item.active,.mn-item:hover{color:var(--gold);}
+.mn-icon{font-size:1.25rem;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--earth);
+  border-top:1px solid rgba(196,127,23,.22);
+  padding:44px 20px 28px;
+  text-align:center;
+}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:6px;}
+.foot-tag{font-size:.74rem;color:rgba(255,245,225,.45);margin-bottom:24px;letter-spacing:2px;}
+.foot-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.foot-links a{color:rgba(255,245,225,.55);font-size:.78rem;text-decoration:none;transition:color .2s;}
+.foot-links a:hover{color:var(--gold);}
+.addr-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(196,127,23,.1);border:1px solid rgba(196,127,23,.2);
+  border-radius:50px;padding:9px 18px;
+  font-size:.76rem;color:var(--steam);margin-bottom:24px;
+}
+.foot-copy{font-size:.68rem;color:rgba(255,245,225,.28);letter-spacing:.8px;}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-logo">☕ Shahi <span>Tapri</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Chai</a></li>
+    <li><a href="#lassi">Lassi</a></li>
+    <li><a href="#snacks">Snacks</a></li>
+    <li><a href="#cold">Cold Drinks</a></li>
+    <li><a href="#owner">Owner</a></li>
+  </ul>
+</nav>
+
+<!-- CLOCK BAR -->
+<div class="clockbar">
+  <div><span class="open-dot"></span><span id="statusTxt">OPEN NOW</span></div>
+  <div class="clock-time" id="clockTime">--:--:-- --</div>
+  <div>📍 Boring Road, Patna</div>
+</div>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+
+  <!-- purely decorative steam — sits behind flex content naturally -->
+  <div class="steam-layer" id="steamLayer"></div>
+
+  <!-- 3D floating chai cup SVG -->
+  <div class="hero-cup">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <radialGradient id="cg" cx="38%" cy="28%">
+          <stop offset="0%" stop-color="#FFD98B"/>
+          <stop offset="60%" stop-color="#C47F17"/>
+          <stop offset="100%" stop-color="#5C2D00"/>
+        </radialGradient>
+        <radialGradient id="tg" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#C47F17"/>
+          <stop offset="100%" stop-color="#6B3300"/>
+        </radialGradient>
+      </defs>
+      <!-- saucer -->
+      <ellipse cx="100" cy="170" rx="64" ry="13" fill="#8B3A0F" opacity=".55"/>
+      <ellipse cx="100" cy="165" rx="58" ry="10" fill="#5C2D00"/>
+      <ellipse cx="100" cy="162" rx="54" ry="8" fill="#7A3800"/>
+      <!-- cup body -->
+      <path d="M60 92 Q57 158 100 162 Q143 158 140 92Z" fill="url(#cg)"/>
+      <!-- tea surface -->
+      <ellipse cx="100" cy="92" rx="40" ry="13" fill="url(#tg)"/>
+      <ellipse cx="88" cy="89" rx="13" ry="5" fill="rgba(255,220,130,.22)" transform="rotate(-18,88,89)"/>
+      <ellipse cx="100" cy="92" rx="40" ry="13" fill="none" stroke="#FFD98B" stroke-width="2.2" opacity=".75"/>
+      <!-- handle -->
+      <path d="M140 108 Q172 108 172 132 Q172 152 140 150" fill="none" stroke="url(#cg)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M140 108 Q165 108 165 132 Q165 150 140 150" fill="none" stroke="#FFD98B" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+      <!-- deco lines -->
+      <rect x="70" y="118" width="60" height="2.5" rx="1.5" fill="rgba(255,220,130,.2)"/>
+      <rect x="74" y="128" width="52" height="2" rx="1" fill="rgba(255,220,130,.12)"/>
+      <!-- steam -->
+      <path d="M84 76 Q80 64 84 52 Q88 40 84 30" fill="none" stroke="rgba(247,215,148,.55)" stroke-width="2.2" stroke-linecap="round">
+        <animate attributeName="d" values="M84 76 Q80 64 84 52 Q88 40 84 30;M84 76 Q88 64 84 52 Q80 40 84 30;M84 76 Q80 64 84 52 Q88 40 84 30" dur="2.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".55;.15;.55" dur="2.1s" repeatCount="indefinite"/>
+      </path>
+      <path d="M100 72 Q96 57 100 44 Q104 31 100 20" fill="none" stroke="rgba(247,215,148,.45)" stroke-width="2.2" stroke-linecap="round">
+        <animate attributeName="d" values="M100 72 Q96 57 100 44 Q104 31 100 20;M100 72 Q104 57 100 44 Q96 31 100 20;M100 72 Q96 57 100 44 Q104 31 100 20" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".45;.1;.45" dur="2.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M116 76 Q120 64 116 52 Q112 40 116 30" fill="none" stroke="rgba(247,215,148,.38)" stroke-width="2" stroke-linecap="round">
+        <animate attributeName="d" values="M116 76 Q120 64 116 52 Q112 40 116 30;M116 76 Q112 64 116 52 Q120 40 116 30;M116 76 Q120 64 116 52 Q112 40 116 30" dur="1.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".38;.08;.38" dur="1.9s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+  </div>
+
+  <div class="hero-badge">🏆 Bihar No.1 Chai Wala</div>
+
+  <h1 class="hero-title">
+    Shahi Tapri
+    <span class="hero-hindi">शाही तपरी — असली स्वाद, बिहारी अंदाज़</span>
+  </h1>
+
+  <p class="hero-sub">From sunrise masala chai to midnight adrak wali — Patna's favourite tapri with desi flavours, icy lassi & all the good stuff.</p>
+
+  <a href="#menu" class="hero-cta">☕ Explore the Menu</a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="mi">☕ Masala Chai</span><span class="mi">🥛 Mango Lassi</span><span class="mi">🌶️ Adrak Chai</span>
+    <span class="mi">🍪 Parle-G</span><span class="mi">🌿 Pudina Lassi</span><span class="mi">🎯 Jhaal Muri</span>
+    <span class="mi">🥜 Moong Dal</span><span class="mi">🧊 Cold Drinks</span><span class="mi">👑 Shahi Special</span>
+    <span class="mi">☕ Masala Chai</span><span class="mi">🥛 Mango Lassi</span><span class="mi">🌶️ Adrak Chai</span>
+    <span class="mi">🍪 Parle-G</span><span class="mi">🌿 Pudina Lassi</span><span class="mi">🎯 Jhaal Muri</span>
+    <span class="mi">🥜 Moong Dal</span><span class="mi">🧊 Cold Drinks</span><span class="mi">👑 Shahi Special</span>
+  </div>
+</div>
+
+<!-- FEATURE STRIP -->
+<div class="fstrip reveal">
+  <div class="fi"><span class="fi-icon">🕐</span><span class="fi-lbl">6AM–Midnight</span></div>
+  <div class="fi"><span class="fi-icon">🏡</span><span class="fi-lbl">Est. 1998</span></div>
+  <div class="fi"><span class="fi-icon">🌿</span><span class="fi-lbl">Fresh Daily</span></div>
+  <div class="fi"><span class="fi-icon">💰</span><span class="fi-lbl">Sasti Chai</span></div>
+  <div class="fi"><span class="fi-icon">🔥</span><span class="fi-lbl">Full Masala</span></div>
+</div>
+
+<!-- ════ CHAI MENU ════ -->
+<section class="sec" id="menu">
+  <div class="sec-title reveal">Our Chai Menu</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">हर मूड के लिए एक चाय</div>
+
+  <div class="tabs reveal">
+    <button class="tab-btn active" onclick="showTab('chai',this)">☕ Chai</button>
+    <button class="tab-btn" onclick="showTab('special',this)">✨ Specials</button>
+  </div>
+
+  <div class="menu-section mgrid active" id="tab-chai">
+    <div class="mcard" onclick="openModal('Masala Chai','₹10','☕')"><span class="icon">☕</span><div class="name">Masala Chai</div><div class="namei">मसाला चाय</div><div class="price">₹10</div></div>
+    <div class="mcard" onclick="openModal('Adrak Chai','₹10','🌶️')"><span class="icon">🌶️</span><div class="name">Adrak Chai</div><div class="namei">अदरक चाय</div><div class="price">₹10</div></div>
+    <div class="mcard" onclick="openModal('Elaichi Chai','₹12','🌿')"><span class="icon">🌿</span><div class="name">Elaichi Chai</div><div class="namei">इलायची चाय</div><div class="price">₹12</div></div>
+    <div class="mcard" onclick="openModal('Kali Mirch Chai','₹12','🖤')"><span class="nbadge">HOT</span><span class="icon">🖤</span><div class="name">Kali Mirch Chai</div><div class="namei">काली मिर्च</div><div class="price">₹12</div></div>
+    <div class="mcard" onclick="openModal('Lemon Chai','₹15','🍋')"><span class="icon">🍋</span><div class="name">Lemon Chai</div><div class="namei">नींबू चाय</div><div class="price">₹15</div></div>
+    <div class="mcard" onclick="openModal('Tulsi Chai','₹12','🌸')"><span class="icon">🌸</span><div class="name">Tulsi Chai</div><div class="namei">तुलसी चाय</div><div class="price">₹12</div></div>
+    <div class="mcard" onclick="openModal('Kadak Chai','₹8','🍵')"><span class="icon">🍵</span><div class="name">Kadak Chai</div><div class="namei">कड़क चाय</div><div class="price">₹8</div></div>
+    <div class="mcard" onclick="openModal('Doodh Wali Chai','₹15','🥛')"><span class="icon">🥛</span><div class="name">Doodh Wali</div><div class="namei">दूध वाली चाय</div><div class="price">₹15</div></div>
+    <div class="mcard" onclick="openModal('Lehsun Chai','₹15','🧄')"><span class="nbadge">NEW</span><span class="icon">🧄</span><div class="name">Lehsun Chai</div><div class="namei">लहसुन चाय</div><div class="price">₹15</div></div>
+    <div class="mcard" onclick="openModal('Saunf Chai','₹12','🌙')"><span class="icon">🌙</span><div class="name">Saunf Chai</div><div class="namei">सौंफ चाय</div><div class="price">₹12</div></div>
+  </div>
+
+  <div class="menu-section mgrid" id="tab-special">
+    <div class="mcard" onclick="openModal('Shahi Masala Chai','₹25','👑')"><span class="nbadge">BEST</span><span class="icon">👑</span><div class="name">Shahi Masala</div><div class="namei">शाही मसाला</div><div class="price">₹25</div></div>
+    <div class="mcard" onclick="openModal('Desi Ghee Chai','₹30','🫚')"><span class="icon">🫚</span><div class="name">Desi Ghee Chai</div><div class="namei">घी वाली चाय</div><div class="price">₹30</div></div>
+    <div class="mcard" onclick="openModal('Rose Chai','₹25','🌺')"><span class="icon">🌺</span><div class="name">Rose Chai</div><div class="namei">गुलाब चाय</div><div class="price">₹25</div></div>
+    <div class="mcard" onclick="openModal('Kesar Chai','₹35','🫙')"><span class="icon">🫙</span><div class="name">Kesar Chai</div><div class="namei">केसर चाय</div><div class="price">₹35</div></div>
+    <div class="mcard" onclick="openModal('5-Spice Bomb','₹20','💣')"><span class="nbadge">🔥</span><span class="icon">🌶️</span><div class="name">5-Spice Bomb</div><div class="namei">पंच मसाला</div><div class="price">₹20</div></div>
+  </div>
+</section>
+
+<!-- ════ SPECIALTIES 3D CAROUSEL ════ -->
+<section class="sec" style="padding-top:10px;">
+  <div class="sec-title reveal">Our Specialties</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">People walk miles for these</div>
+  <div class="carousel-outer reveal">
+    <div class="carousel-ring">
+      <div class="citem" style="transform:rotateY(0deg)translateZ(170px)"><div class="ci2">☕</div><div class="cn2">Shahi Masala Chai</div><div class="cd">7 spices, slow-brewed with farm milk. The OG since 1998.</div></div>
+      <div class="citem" style="transform:rotateY(72deg)translateZ(170px)"><div class="ci2">🥛</div><div class="cn2">Mango Lassi</div><div class="cd">Hapus pulp, thick dahi, served icy cold with malai.</div></div>
+      <div class="citem" style="transform:rotateY(144deg)translateZ(170px)"><div class="ci2">🎯</div><div class="cn2">Jhaal Muri</div><div class="cd">Mustard oil, green chilli, nimbu & crunchy muri.</div></div>
+      <div class="citem" style="transform:rotateY(216deg)translateZ(170px)"><div class="ci2">🍪</div><div class="cn2">Chai + Parle-G</div><div class="cd">The eternal combo. Dip. Sip. Repeat forever.</div></div>
+      <div class="citem" style="transform:rotateY(288deg)translateZ(170px)"><div class="ci2">👑</div><div class="cn2">Kesar Doodh</div><div class="cd">Warm saffron milk with almonds. Winter ka raja.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LASSI ════ -->
+<section class="sec" id="lassi">
+  <div class="sec-title reveal">🥛 Lassi Corner</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">ठंडी-ठंडी लस्सी — Bihar ki Shaan</div>
+  <div class="reveal" style="display:grid;" class="lgrid">
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;" class="reveal">
+    <div class="lcard" onclick="openModal('Mango Lassi','₹40','🥭')"><div class="li">🥭</div><div class="ln">Mango Lassi</div><div class="ls">Aamras + Dahi</div><div class="lp">₹40</div></div>
+    <div class="lcard" onclick="openModal('Pudina Lassi','₹30','🌿')"><div class="li">🌿</div><div class="ln">Pudina Lassi</div><div class="ls">Minty Cool</div><div class="lp">₹30</div></div>
+    <div class="lcard" onclick="openModal('Rose Lassi','₹35','🍓')"><div class="li">🍓</div><div class="ln">Rose Lassi</div><div class="ls">Gulab Sharbat</div><div class="lp">₹35</div></div>
+    <div class="lcard" onclick="openModal('Namkeen Lassi','₹25','🧂')"><div class="li">🧂</div><div class="ln">Namkeen Lassi</div><div class="ls">Desi Salty</div><div class="lp">₹25</div></div>
+    <div class="lcard" onclick="openModal('Chocolate Lassi','₹45','🍫')"><div class="li">🍫</div><div class="ln">Choco Lassi</div><div class="ls">Kids Fav</div><div class="lp">₹45</div></div>
+    <div class="lcard" onclick="openModal('Kesar Badam Lassi','₹55','🌰')"><div class="li">🌰</div><div class="ln">Kesar Badam</div><div class="ls">Saffron Almond</div><div class="lp">₹55</div></div>
+    <div class="lcard" onclick="openModal('Mixed Fruit Lassi','₹50','🫐')"><div class="li">🫐</div><div class="ln">Mixed Fruit</div><div class="ls">Seasonal</div><div class="lp">₹50</div></div>
+    <div class="lcard" onclick="openModal('Sada Lassi','₹20','🥛')"><div class="li">🥛</div><div class="ln">Sada Lassi</div><div class="ls">Plain Sweet</div><div class="lp">₹20</div></div>
+  </div>
+  </div>
+</section>
+
+<!-- ════ SNACKS ════ -->
+<section class="sec" id="snacks">
+  <div class="sec-title reveal">🌶️ Bihar ke Snacks</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">Chai ke Saath Perfect</div>
+  <div class="srow reveal">
+    <div class="spill" onclick="openModal('Jhaal Muri','₹20','🎯')"><span class="spi">🎯</span><div><div class="spn">Jhaal Muri</div><div class="spp">₹20</div></div></div>
+    <div class="spill" onclick="openModal('Bhujia','₹15','🌾')"><span class="spi">🌾</span><div><div class="spn">Bhujia</div><div class="spp">₹15</div></div></div>
+    <div class="spill" onclick="openModal('Moong Dal','₹15','🥜')"><span class="spi">🥜</span><div><div class="spn">Moong Dal</div><div class="spp">₹15</div></div></div>
+    <div class="spill" onclick="openModal('Aloo Chop','₹10','🥔')"><span class="spi">🥔</span><div><div class="spn">Aloo Chop</div><div class="spp">₹10</div></div></div>
+    <div class="spill" onclick="openModal('Roasted Chana','₹10','🌽')"><span class="spi">🌽</span><div><div class="spn">Roasted Chana</div><div class="spp">₹10</div></div></div>
+    <div class="spill" onclick="openModal('Sattu Paani','₹15','🥘')"><span class="spi">🥘</span><div><div class="spn">Sattu Paani</div><div class="spp">₹15</div></div></div>
+    <div class="spill" onclick="openModal('Chana Jor Garam','₹20','🎋')"><span class="spi">🎋</span><div><div class="spn">Chana Jor Garam</div><div class="spp">₹20</div></div></div>
+    <div class="spill" onclick="openModal('Chiwda Mix','₹20','🟡')"><span class="spi">🟡</span><div><div class="spn">Chiwda Mix</div><div class="spp">₹20</div></div></div>
+    <div class="spill" onclick="openModal('Sev Murmure','₹18','🍟')"><span class="spi">🍟</span><div><div class="spn">Sev Murmure</div><div class="spp">₹18</div></div></div>
+    <div class="spill" onclick="openModal('Matar Chur','₹15','🫘')"><span class="spi">🫘</span><div><div class="spn">Matar Chur</div><div class="spp">₹15</div></div></div>
+  </div>
+</section>
+
+<!-- ════ BISCUITS ════ -->
+<section class="sec">
+  <div class="sec-title reveal">🍪 Biscuit Corner</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">Chai ke Saathi — The OG Pairing</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:11px;" class="reveal">
+    <div class="bcard" onclick="openModal('Parle-G','₹5','🟡')"><div class="bi">🟡</div><div class="bn">Parle-G</div><div class="bp">₹5</div></div>
+    <div class="bcard" onclick="openModal('Good Day','₹10','🟤')"><div class="bi">🟤</div><div class="bn">Good Day</div><div class="bp">₹10</div></div>
+    <div class="bcard" onclick="openModal('Monaco Salty','₹10','🍪')"><div class="bi">🍪</div><div class="bn">Monaco Salty</div><div class="bp">₹10</div></div>
+    <div class="bcard" onclick="openModal('Bourbon','₹10','⭕')"><div class="bi">⭕</div><div class="bn">Bourbon</div><div class="bp">₹10</div></div>
+    <div class="bcard" onclick="openModal('Marie Gold','₹10','🟠')"><div class="bi">🟠</div><div class="bn">Marie Gold</div><div class="bp">₹10</div></div>
+    <div class="bcard" onclick="openModal('Hide & Seek','₹20','🍫')"><div class="bi">🍫</div><div class="bn">Hide &amp; Seek</div><div class="bp">₹20</div></div>
+    <div class="bcard" onclick="openModal('Digestive','₹25','🌾')"><div class="bi">🌾</div><div class="bn">Digestive</div><div class="bp">₹25</div></div>
+    <div class="bcard" onclick="openModal('Cream Roll','₹5','🥐')"><div class="bi">🥐</div><div class="bn">Cream Roll</div><div class="bp">₹5</div></div>
+    <div class="bcard" onclick="openModal('Khari Puff','₹5','🥯')"><div class="bi">🥯</div><div class="bn">Khari Puff</div><div class="bp">₹5</div></div>
+    <div class="bcard" onclick="openModal('Top Ramen','₹10','🔵')"><div class="bi">🔵</div><div class="bn">Top Ramen</div><div class="bp">₹10</div></div>
+  </div>
+</section>
+
+<!-- ════ COLD DRINKS ════ -->
+<section class="sec" id="cold">
+  <div class="sec-title reveal">🧊 Cold Drinks</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">Garm Mausam ka Ilaaj</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:11px;" class="reveal">
+    <div class="ccard" onclick="openModal('Coca Cola','₹20','🥤')"><div class="ci">🥤</div><div class="cn">Coca Cola</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Limca','₹20','🟡')"><div class="ci">🟡</div><div class="cn">Limca</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Fanta','₹20','🟠')"><div class="ci">🟠</div><div class="cn">Fanta</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Sprite','₹20','🟢')"><div class="ci">🟢</div><div class="cn">Sprite</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Thums Up','₹20','🔴')"><div class="ci">🔴</div><div class="cn">Thums Up</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Pepsi','₹20','🟤')"><div class="ci">🟤</div><div class="cn">Pepsi</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Maaza','₹25','🍊')"><div class="ci">🍊</div><div class="cn">Maaza</div><div class="cp">₹25</div></div>
+    <div class="ccard" onclick="openModal('Slice','₹25','💚')"><div class="ci">💚</div><div class="cn">Slice</div><div class="cp">₹25</div></div>
+    <div class="ccard" onclick="openModal('Bisleri Water','₹15','🔵')"><div class="ci">🔵</div><div class="cn">Bisleri</div><div class="cp">₹15</div></div>
+    <div class="ccard" onclick="openModal('Red Bull','₹110','⚡')"><div class="ci">⚡</div><div class="cn">Red Bull</div><div class="cp">₹110</div></div>
+    <div class="ccard" onclick="openModal('Nimbu Pani','₹20','🌿')"><div class="ci">🌿</div><div class="cn">Nimbu Pani</div><div class="cp">₹20</div></div>
+    <div class="ccard" onclick="openModal('Aam Panna','₹25','🍹')"><div class="ci">🍹</div><div class="cn">Aam Panna</div><div class="cp">₹25</div></div>
+  </div>
+</section>
+
+<!-- ════ CIGARETTES ════ -->
+<section class="sec">
+  <div class="sec-title reveal">🚬 Smoking Corner</div>
+  <div class="sec-divider reveal"></div>
+  <p class="age-warn">⚠️ For adults 18+ only. Smoking is injurious to health.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;" class="reveal">
+    <div class="kcard" onclick="openModal('Gold Flake Kings','₹14/stick','🚬')"><div class="ki">🚬</div><div class="kn">Gold Flake Kings</div><div class="ks">Classic Light</div><div class="kp">₹14/stick</div></div>
+    <div class="kcard" onclick="openModal('Classic Milds','₹14/stick','🚬')"><div class="ki">🚬</div><div class="kn">Classic Milds</div><div class="ks">ITC Special</div><div class="kp">₹14/stick</div></div>
+    <div class="kcard" onclick="openModal('Wills Navy Cut','₹15/stick','🚬')"><div class="ki">🚬</div><div class="kn">Wills Navy Cut</div><div class="ks">Strong Blend</div><div class="kp">₹15/stick</div></div>
+    <div class="kcard" onclick="openModal('Four Square','₹10/stick','🚬')"><div class="ki">🚬</div><div class="kn">Four Square</div><div class="ks">Budget</div><div class="kp">₹10/stick</div></div>
+    <div class="kcard" onclick="openModal('Marlboro Red','₹20/stick','🚬')"><div class="ki">🚬</div><div class="kn">Marlboro Red</div><div class="ks">International</div><div class="kp">₹20/stick</div></div>
+    <div class="kcard" onclick="openModal('Beedi Bundle','₹5/bundle','🚬')"><div class="ki">🚬</div><div class="kn">Beedi Bundle</div><div class="ks">Desi Classic</div><div class="kp">₹5/bundle</div></div>
+  </div>
+</section>
+
+<!-- ════ COMBO DEALS ════ -->
+<section class="sec">
+  <div class="sec-title reveal">🔥 Combo Deals</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">Zyada Lo — Kam Kharch Karo</div>
+  <div class="promo reveal">
+    <h3>🎊 Subah Special — 6AM to 9AM</h3>
+    <p>Chai + Parle-G ka combo sirf subah ke liye. Early bird gets the chai!</p>
+    <div class="promo-code">SUBAH10</div>
+  </div>
+  <div class="combo-grid reveal">
+    <div class="combo-card" onclick="openModal('Morning Starter','₹25','☕')"><div class="ctag">SAVE ₹5</div><div class="cemoji">☕🍪</div><div class="cname">Morning Starter</div><div class="citems">Masala Chai + Parle-G × 2</div><div class="cpricing"><div class="cprice">₹25</div><div class="cog">₹30</div><div class="csave">↓17% OFF</div></div></div>
+    <div class="combo-card" onclick="openModal('Bihari Combo','₹55','🎯')"><div class="ctag">BEST</div><div class="cemoji">☕🎯🥜</div><div class="cname">Bihari Combo</div><div class="citems">Chai + Jhaal Muri + Moong Dal</div><div class="cpricing"><div class="cprice">₹55</div><div class="cog">₹70</div><div class="csave">↓21% OFF</div></div></div>
+    <div class="combo-card" onclick="openModal('Lassi Feast','₹65','🥛')"><div class="ctag">CHILLED</div><div class="cemoji">🥛🥛</div><div class="cname">Lassi Feast</div><div class="citems">Mango + Pudina Lassi + Biscuit</div><div class="cpricing"><div class="cprice">₹65</div><div class="cog">₹85</div><div class="csave">↓24% OFF</div></div></div>
+    <div class="combo-card" onclick="openModal('Royal Tapri Pack','₹99','👑')"><div class="ctag">👑 VIP</div><div class="cemoji">👑🎉</div><div class="cname">Royal Tapri Pack</div><div class="citems">Shahi Chai ×2 + Snacks + Cold Drink</div><div class="cpricing"><div class="cprice">₹99</div><div class="cog">₹135</div><div class="csave">↓27% OFF</div></div></div>
+    <div class="combo-card" onclick="openModal('Student Special','₹40','📚')"><div class="ctag">STUDENT</div><div class="cemoji">📚☕</div><div class="cname">Student Special</div><div class="citems">2× Chai + Moong Dal + Bhujia</div><div class="cpricing"><div class="cprice">₹40</div><div class="cog">₹55</div><div class="csave">↓27% OFF</div></div></div>
+    <div class="combo-card" onclick="openModal('Smoke & Sip','₹30','🚬')"><div class="ctag">CLASSIC</div><div class="cemoji">🚬☕</div><div class="cname">Smoke &amp; Sip</div><div class="citems">Gold Flake + Kadak Chai (18+)</div><div class="cpricing"><div class="cprice">₹30</div><div class="cog">₹38</div><div class="csave">↓21% OFF</div></div></div>
+  </div>
+</section>
+
+<!-- ════ PHOTO GALLERY ════ -->
+<section class="sec" style="padding-top:10px;">
+  <div class="sec-title reveal">📸 Tapri Moments</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal">Real vibes from our daily adda</div>
+  <div class="gal-grid reveal">
+    <div class="gitem">☕<div class="g-lbl">MORNING CHAI</div></div>
+    <div class="gitem">🌶️<div class="g-lbl">ADRAK FRESH</div></div>
+    <div class="gitem">🥛<div class="g-lbl">LASSI LOVE</div></div>
+    <div class="gitem">🎯<div class="g-lbl">JHAAL MURI</div></div>
+    <div class="gitem">👨‍🍳<div class="g-lbl">RAMESH BHAIYA</div></div>
+    <div class="gitem">🌅<div class="g-lbl">PATNA SUNRISE</div></div>
+    <div class="gitem">🍪<div class="g-lbl">BISCUIT TIME</div></div>
+    <div class="gitem">🔥<div class="g-lbl">LIVE BREW</div></div>
+    <div class="gitem">🥜<div class="g-lbl">MOONG DAL</div></div>
+    <div class="gitem">🌿<div class="g-lbl">HERBS FRESH</div></div>
+    <div class="gitem">🧊<div class="g-lbl">COLD DRINKS</div></div>
+    <div class="gitem">🌙<div class="g-lbl">NIGHT ADDA</div></div>
+  </div>
+</section>
+
+<!-- ════ OWNER ════ -->
+<section class="sec" id="owner" style="max-width:680px;">
+  <div class="sec-title reveal">Meet the Owner</div>
+  <div class="sec-divider reveal"></div>
+  <div class="sec-sub reveal" style="margin-bottom:28px;">Dil se banata hai, iss liye alag lagta hai</div>
+  <div class="owner-box reveal">
+    <div style="position:relative;flex-shrink:0;">
+      <div class="owner-avatar">👨‍🍳<div class="owner-badge-tag">MAALIK</div></div>
+    </div>
+    <div>
+      <div class="owner-name">Ramesh Bhaiya</div>
+      <div class="owner-title">Chai Master &amp; Founder — Est. 1998</div>
+      <p class="owner-para">"Maine 25 saal se is tapri ko apne khoon-paseene se khada kiya hai. Har cup mein mera pyaar ghula hota hai. Patna ke log meri chai ko pehchaante hain — aur main unhe apna parivar maanta hun."</p>
+      <div class="ostats">
+        <div class="ostat"><div class="num" data-target="25">0+</div><div class="lbl">Years Open</div></div>
+        <div class="ostat"><div class="num" data-target="500">0+</div><div class="lbl">Cups Daily</div></div>
+        <div class="ostat"><div class="num" data-target="50000">0+</div><div class="lbl">Happy Customers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<section class="sec" style="padding-top:0;">
+  <div class="sec-title reveal">What People Say</div>
+  <div class="sec-divider reveal"></div>
+  <div class="testi-wrap reveal">
+    <div class="testi-scroll">
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttxt">"Patna mein aisa masala chai koi nahi banata. Subah ki shuruaat Shahi Tapri ke bina adhuri lagti hai!"</p><div class="tauth">Ravi Kumar</div><div class="tloc">Kankarbagh, Patna</div></div>
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttxt">"Mango lassi ek baar pi lo to bahar ki yaad nahi rahti. Ramesh bhaiya ka haath bahut acha hai."</p><div class="tauth">Priya Singh</div><div class="tloc">Bailey Road, Patna</div></div>
+      <div class="tcard"><div class="tstars">★★★★☆</div><p class="ttxt">"Jhaal muri aur chai — ye combo sirf yahan milta hai. 10 rupaye mein itna swad!"</p><div class="tauth">Mohit Pandey</div><div class="tloc">Boring Road, Patna</div></div>
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttxt">"Engineering ke time se aa raha hun. Bhaiya har chehra pehchaante hain. Lagta hai ghar aaya hun."</p><div class="tauth">Amitesh Jha</div><div class="tloc">NIT Patna Alumni</div></div>
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttxt">"Shahi Tapri is not just a tea shop — it is a Patna institution. No one touches their adrak chai."</p><div class="tauth">Sneha Kumari</div><div class="tloc">Rajendra Nagar, Patna</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SOCIAL ════ -->
+<div class="social-strip reveal">
+  <a href="https://wa.me/91XXXXXXXXXX" class="sbtn wa" target="_blank">💬 WhatsApp Order</a>
+  <a href="#" class="sbtn ig">📸 Instagram</a>
+  <a href="tel:+91XXXXXXXXXX" class="sbtn ph">📞 Call Us</a>
+  <a href="#" class="sbtn gv">⭐ Google Review</a>
+</div>
+
+<!-- ════ HOURS ════ -->
+<section class="sec" style="max-width:640px;">
+  <div class="sec-title reveal">🕐 Hours &amp; Location</div>
+  <div class="sec-divider reveal"></div>
+  <div class="hours-card reveal">
+    <div class="map-header">
+      <div class="map-icon-box">📍</div>
+      <div class="map-addr"><h3>Shahi Tapri, Patna</h3><p>Near Hanuman Mandir, Boring Road, Patna — 800001</p></div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-pin-anim">📍</div>
+      <div>Boring Road, Patna, Bihar</div>
+    </div>
+    <a href="https://maps.google.com/?q=Boring+Road+Patna+Bihar" target="_blank" class="dir-btn">🗺️ Get Directions on Google Maps</a>
+  </div>
+  <div class="hours-card reveal" style="margin-top:14px;">
+    <div style="padding:18px 18px 0;font-family:'Playfair Display',serif;font-size:.96rem;color:var(--gold);">⏰ Opening Hours</div>
+    <table class="hours-table" id="hoursTable">
+      <tr><td>Monday</td><td>6:00 AM – 12:00 AM</td></tr>
+      <tr><td>Tuesday</td><td>6:00 AM – 12:00 AM</td></tr>
+      <tr><td>Wednesday</td><td>6:00 AM – 12:00 AM</td></tr>
+      <tr><td>Thursday</td><td>6:00 AM – 12:00 AM</td></tr>
+      <tr><td>Friday</td><td>6:00 AM – 12:00 AM</td></tr>
+      <tr><td>Saturday</td><td>6:00 AM – 1:00 AM</td></tr>
+      <tr><td>Sunday</td><td>7:00 AM – 11:00 PM</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="foot-logo">☕ Shahi Tapri</div>
+  <div class="foot-tag">असली स्वाद — बिहारी अंदाज़</div>
+  <div class="addr-pill">📍 Near Hanuman Mandir, Boring Road, Patna — 800001</div>
+  <div class="foot-links">
+    <a href="#menu">Chai Menu</a>
+    <a href="#lassi">Lassi</a>
+    <a href="#snacks">Snacks</a>
+    <a href="#cold">Cold Drinks</a>
+    <a href="#owner">About</a>
+  </div>
+  <div class="foot-copy">© 2024 Shahi Tapri · Made with ☕ in Bihar · Open Daily 6AM – 12 Midnight</div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-bg" id="modalBg" onclick="modalBgClick(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    <div class="modal-title">Add to Order</div>
+    <div class="modal-sub-txt">Fresh banaya jayega — guaranteed!</div>
+    <div class="modal-item" id="mItemName">Masala Chai</div>
+    <div class="modal-price" id="mItemPrice">₹10</div>
+    <div class="qty-row">
+      <button class="qty-btn" onclick="chgQty(-1)">−</button>
+      <div class="qty-num" id="qtyNum">1</div>
+      <button class="qty-btn" onclick="chgQty(1)">+</button>
+    </div>
+    <button class="add-btn" onclick="addCart()">🛒 Add to Order</button>
+  </div>
+</div>
+
+<!-- CART BUBBLE -->
+<div class="cart-bubble" id="cartBubble" onclick="toast('Order via WhatsApp — tap the 💬 button!')">
+  🛒 <span id="cartCt">0</span> items · <span id="cartTot">₹0</span>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"></div>
+
+<!-- WHATSAPP -->
+<a class="wa-float" href="https://wa.me/91XXXXXXXXXX" target="_blank" title="Order on WhatsApp">💬</a>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mob-nav">
+  <a href="#" class="mn-item active"><span class="mn-icon">🏠</span>Home</a>
+  <a href="#menu" class="mn-item"><span class="mn-icon">☕</span>Chai</a>
+  <a href="#lassi" class="mn-item"><span class="mn-icon">🥛</span>Lassi</a>
+  <a href="#snacks" class="mn-item"><span class="mn-icon">🌶️</span>Snacks</a>
+  <a href="#owner" class="mn-item"><span class="mn-icon">👤</span>Owner</a>
+</nav>
+
+<script>
+// ── Steam particles (purely decorative) ──
+(function(){
+  var layer = document.getElementById('steamLayer');
+  if(!layer) return;
+  for(var i=0;i<28;i++){
+    var p=document.createElement('div');
+    p.className='sp';
+    var sz=(2+Math.random()*5)+'px';
+    p.style.cssText='width:'+sz+';height:'+sz+
+      ';left:'+(Math.random()*100)+'%'+
+      ';animation-duration:'+(7+Math.random()*10)+'s'+
+      ';animation-delay:'+(Math.random()*12)+'s';
+    layer.appendChild(p);
+  }
+})();
+
+// ── Live clock ──
+function updateClock(){
+  var now=new Date();
+  var h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
+  var ap=h>=12?'PM':'AM';
+  var hh=h%12||12;
+  document.getElementById('clockTime').textContent=
+    hh+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+' '+ap;
+  var open=h>=6; // open 6am–midnight (0am = closed)
+  var dot=document.querySelector('.open-dot');
+  var st=document.getElementById('statusTxt');
+  if(dot) dot.style.background=open?'#2ECC71':'#e74c3c';
+  if(st) st.textContent=open?'OPEN NOW':'CLOSED';
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// ── Highlight today ──
+var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var today=days[new Date().getDay()];
+document.querySelectorAll('#hoursTable tr').forEach(function(tr){
+  if(tr.cells[0]&&tr.cells[0].textContent.trim()===today) tr.classList.add('today');
+});
+
+// ── Tab switch ──
+function showTab(id,btn){
+  document.querySelectorAll('.menu-section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Scroll reveal ──
+var revEls=document.querySelectorAll('.reveal');
+var ro=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}
+  });
+},{threshold:0.07});
+revEls.forEach(function(r){ro.observe(r);});
+
+// ── Scroll-based mobile nav highlight ──
+window.addEventListener('scroll',function(){
+  var ids=['menu','lassi','snacks','cold','owner'];
+  var mnItems=document.querySelectorAll('.mn-item');
+  var active=0;
+  ids.forEach(function(id,i){
+    var el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-180) active=i+1;
+  });
+  mnItems.forEach(function(m,i){m.classList.toggle('active',i===(active===0?0:active));});
+},{passive:true});
+
+// ── Modal ──
+var curQty=1,curPrice=0,cartItems=0,cartVal=0;
+
+function openModal(name,price,icon){
+  document.getElementById('mItemName').textContent=(icon||'')+' '+name;
+  document.getElementById('mItemPrice').textContent=price;
+  curPrice=parseInt(price.replace(/[^\d]/g,''))||0;
+  curQty=1;
+  document.getElementById('qtyNum').textContent='1';
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow='';
+}
+function modalBgClick(e){if(e.target===document.getElementById('modalBg'))closeModal();}
+function chgQty(d){
+  curQty=Math.max(1,Math.min(10,curQty+d));
+  document.getElementById('qtyNum').textContent=curQty;
+}
+function addCart(){
+  cartItems+=curQty; cartVal+=curPrice*curQty;
+  document.getElementById('cartCt').textContent=cartItems;
+  document.getElementById('cartTot').textContent='₹'+cartVal;
+  var b=document.getElementById('cartBubble');
+  b.classList.add('show');
+  closeModal();
+  toast('✅ Added! '+curQty+'× item to order');
+}
+
+// ── Toast ──
+var toastTimer;
+function toast(msg){
+  var el=document.getElementById('toastEl');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){el.classList.remove('show');},2600);
+}
+
+// ── Escape key ──
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+// ── Smooth scroll (mobile nav + hero CTA) ──
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=this.getAttribute('href');
+    if(t&&t.length>1){
+      var el=document.querySelector(t);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+    }
+  });
+});
+
+// ── Counter animation for owner stats ──
+var statsObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(function(el){
+        var target=parseInt(el.getAttribute('data-target'));
+        var start=0,dur=1100,begin=null;
+        requestAnimationFrame(function step(ts){
+          if(!begin) begin=ts;
+          var p=Math.min((ts-begin)/dur,1);
+          el.textContent=Math.floor(p*target)+(p<1?'+':'+');
+          if(p<1) requestAnimationFrame(step);
+          else el.textContent=target+'+';
+        });
+      });
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+var ownerBox=document.querySelector('.owner-box');
+if(ownerBox) statsObs.observe(ownerBox);
+
+// ── Gallery tap feedback ──
+document.querySelectorAll('.gitem').forEach(function(g){
+  g.addEventListener('click',function(){
+    toast('📸 Real photos coming soon!');
+  });
+});
+</script>
+</body>
+</html>
